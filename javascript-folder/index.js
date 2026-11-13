@@ -8,6 +8,7 @@ console.log("Yes i'm working");
 const imageTrack = document.querySelector('.image-track');
 let xValues = [];
 let isMoving = false;
+let total = 0;
 let x = 0;
 let y = 0;
 let lemon = 0;
@@ -41,22 +42,26 @@ imageTrack.addEventListener('mousedown', function (e) { //step 1 is right here
       console.log('this is the x value: ' + x);
 //how do i used the difference to calculate the new lemon value?: herei it all is
 //one bug , if i start scrolling on the element next to it, the matrix isn't responsive, but that should be fine if i lower the width of element, and take overflow serious, lets finish the css matrix coding first though
-    if (x > 0 && x > lemon ) {
-      lemon = x;
-      //push in order to determine first x value and then use it as a refernece point to determine matrix point/ whether its negative or not
+    if (x > 0 ) {
       xValues.push(x);
+      
+
       }
-    if (x < lemon && x > lemon - 100) {
-      lemon = x;
+      const baseValue = xValues[0];
+    if (x < baseValue) {
+      lemon = -((baseValue - x) * 2);
+      console.log('lemon: ' + lemon);
     }  
-    if (x < lemon - 100 && x > 0) {
-      x += lemon;
+    if (x > baseValue && x > 0) {
+      lemon = -(baseValue - x);
+      console.log('lil_lemon: ' + lemon);
     
     }
     console.log(x);
       const compStyles = window.getComputedStyle(imageTrack);
   console.log(compStyles.getPropertyValue("transform"));
-  console.log(xValues);
+  console.log(xValues[0]);
+  console.log(lemon);
     
 
   //step 3.It should go somewhere:i should code in a css transformation where i update the css transform, to move positions for a specific amount of space based on teh size of teh image elements present.
@@ -64,7 +69,7 @@ imageTrack.addEventListener('mousedown', function (e) { //step 1 is right here
   //there was something about window.getComputedStyle that i saw with AI, start there i guess.
 
 
-    const matrixValue = -(lemon + x - lemon);
+    const matrixValue = lemon;
     console.log('this took a long time to get our hands on: ' + matrixValue);
     }
 
