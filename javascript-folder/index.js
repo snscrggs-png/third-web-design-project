@@ -1,94 +1,39 @@
-console.log("Yes i'm working");
-
-/* Okay so i need to find a way to enable click-and-drag sliding on this website for the image-track element using javascript WITHOUT cheating*/
-
-//NEW BUG FIXED, you don't need to put dot in front of class declaration in className
-
-//step 1: enable the onlcick relationship/event listener
 const imageTrack = document.querySelector('.image-track');
-let xValues = [];
-let isMoving = false;
-let total = 0;
-let x = 0;
-let y = 0;
-let lemon = 0;
-let lemon_two = 0;
-let mousedown = true;
-imageTrack.addEventListener('mousedown', function (e) { //step 1 is right here
 
-  mousedown = true;
+let isDragging = false;
+let startX = 0;
+let startTranslateX = 0;
 
-  //step 2: setup programmatic scrolling using the event listener
+imageTrack.addEventListener('mousedown', (e) => {
+  e.preventDefault(); // Prevents default browser image-ghost dragging
+  isDragging = true;
+  imageTrack.classList.add('yessir');
 
-    //1. set alternate classes for elements and utillize these classes to change the position of said elements
-  imageTrack.className += ' yessir'
-  console.log(this.className); 
-  const yessir = document.querySelector('.yessir');
-  //2. capture mouse movement from right or left to determine how the animation occurs using "mousemove"
-      imageTrack.addEventListener('mouseup', function(e) { 
-    isMoving = false;
-    mousedown = false;
-    //try to reset the classes back to normal afterwards or something
-    imageTrack.className = 'image-track';
-    x = 0;
-    y = 0;
-      console.log('over');
-  })
-  imageTrack.addEventListener('mousemove', function (e) {
-    x = e.offsetX;
-    y = e.offsetY;
-    isMoving = true;
-    if (isMoving && mousedown) {
-      console.log('this is the x value: ' + x);
-//how do i used the difference to calculate the new lemon value?: herei it all is
-//one bug , if i start scrolling on the element next to it, the matrix isn't responsive, but that should be fine if i lower the width of element, and take overflow serious, lets finish the css matrix coding first though
-    if (x > 0 ) {
-      xValues.push(x);
-      
+  // 1. Capture viewport X position on click
+  startX = e.clientX;
 
-      }
-      const baseValue = xValues[0];
-    if (x < baseValue) {
-      lemon = -((baseValue - x) * 2);
-      console.log('lemon: ' + lemon);
-    }  
-    if (x > baseValue && x > 0) {
-      lemon = -(baseValue - x);
-      console.log('lil_lemon: ' + lemon);
-    
-    }
-    console.log(x);
-      const compStyles = window.getComputedStyle(imageTrack);
-  console.log(compStyles.getPropertyValue("transform"));
-  console.log(xValues[0]);
-  console.log(lemon);
-    
+  // 2. Read the current matrix.e position so subsequent drags don't reset to 0
+  const currentTransform = window.getComputedStyle(imageTrack).transform;
+  const matrix = new DOMMatrix(currentTransform === 'none' ? '' : currentTransform);
+  startTranslateX = matrix.e;
+});
 
-  //step 3.It should go somewhere:i should code in a css transformation where i update the css transform, to move positions for a specific amount of space based on teh size of teh image elements present.
-  //how do i single out the css value using dom... i dont see anything that allows dom to be used on css
-  //there was something about window.getComputedStyle that i saw with AI, start there i guess.
+window.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
 
+  // 3. Calculate how far the mouse moved since mousedown
+  const deltaX = e.clientX - startX;
 
-    const matrixValue = lemon;
-    console.log('this took a long time to get our hands on: ' + matrixValue);
-    }
+  // 4. Read, update, and apply the DOMMatrix
+  const currentTransform = window.getComputedStyle(imageTrack).transform;
+  const matrix = new DOMMatrix(currentTransform === 'none' ? '' : currentTransform);
+  
+  matrix.e = startTranslateX + deltaX;
+  imageTrack.style.transform = matrix.toString();
+});
 
-  })
-
- imageTrack.addEventListener('mouseleave',  function (e) {
-    isMoving = false;
-    mousedown = false;
-    //try to reset the classes back to normal afterwards or something
-    imageTrack.className = 'image-track';
-    x = 0;
-    y = 0;
-    console.log('over'); 
-  })
-
-
-  // adding new class
-
-
-
-})
-
+window.addEventListener('mouseup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  imageTrack.classList.remove('yessir');
+});
