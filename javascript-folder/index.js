@@ -6,6 +6,14 @@ console.log("Yes i'm working");
 
 //step 1: enable the onlcick relationship/event listener
 const imageTrack = document.querySelector('.image-track');
+function getStyleSheet(uniqueTitle) {
+  for (const sheet of document.styleSheets) {
+    if (sheet.title === uniqueTitle) {
+      return sheet;
+    }
+  }
+}
+
 let xValues = [];
 let isMoving = false;
 let x = 0;
@@ -55,16 +63,11 @@ imageTrack.addEventListener('mousedown', function (e) { //step 1 is right here
     
     }
     console.log(x);
-      const compStyles = window.getComputedStyle(imageTrack);
-      const matrixValue = lemon;
-      compStyles.setProperty('transform', `matrix(0, 0, 0, 0, ${matrixValue}, 0)`);
-  console.log(`trnaform: ${transformMatrix}`);
-  console.log(typeof transformMatrix);
 
-    
 
   //step 3.It should go somewhere:i should code in a css transformation where i update the css transform, to move positions for a specific amount of space based on teh size of teh image elements present.
-    
+  let matrixValue = lemon;  
+
     console.log('this took a long time to get our hands on: ' + matrixValue);
   console.log(xValues[0]);
   console.log(lemon);
@@ -88,4 +91,10 @@ imageTrack.addEventListener('mousedown', function (e) { //step 1 is right here
 
 
 })
+console.log(document.styleSheets[1])
+//heres the entire stylsheet right now
+console.log(document.styleSheets[1].type)
+console.log(document.styleSheets[1].href);
+console.log(document.styleSheets[1].ownerNode);
 
+//that one in the index(styleSheets[1]) is what allows and determines one's ability to single out a stylesheet in an html element and is currently speicifcially singling out the stylesheet link element rn
