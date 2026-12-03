@@ -91,10 +91,11 @@ imageTrack.addEventListener('mousedown', function (e) { //step 1 is right here
 
 
 })
-console.log(document.styleSheets[1])
-//heres the entire stylsheet right now
+const css = document.styleSheets[1];
+///heres the entire stylsheet right now that you can for any part that says CSS stylesheet
 console.log(document.styleSheets[1].type)
 console.log(document.styleSheets[1].href);
 console.log(document.styleSheets[1].ownerNode);
 
-//that one in the index(styleSheets[1]) is what allows and determines one's ability to single out a stylesheet in an html element and is currently speicifcially singling out the stylesheet link element rn
+console.log(css.cssRules);
+//the plan im starting to consider is deleting a spcific rule and then adding it as a different situation based on the event listener but it uses index so i could just place the delete rule situation as a variable or mini-instanace to setup specificially for the event... like i could add the matrix but include the matrixalue in the iteration
