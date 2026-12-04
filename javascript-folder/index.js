@@ -4,15 +4,11 @@ console.log("Yes i'm working");
 
 //i found a clue for the issue, there is a document object model for css called CSSOM and it works the same, i'm researching it right now.
 
+// WE GOT IT MOVING
 //step 1: enable the onlcick relationship/event listener
 const imageTrack = document.querySelector('.image-track');
-function getStyleSheet(uniqueTitle) {
-  for (const sheet of document.styleSheets) {
-    if (sheet.title === uniqueTitle) {
-      return sheet;
-    }
-  }
-}
+const css = document.styleSheets[1];
+const cssRuleList = css.cssRules;
 
 let xValues = [];
 let isMoving = false;
@@ -35,6 +31,7 @@ imageTrack.addEventListener('mousedown', function (e) { //step 1 is right here
     isMoving = false;
     mousedown = false;
     xValues = [];
+    console.clear()
     //try to reset the classes back to normal afterwards or something
     imageTrack.className = 'image-track';
     x = 0;
@@ -66,11 +63,25 @@ imageTrack.addEventListener('mousedown', function (e) { //step 1 is right here
 
 
   //step 3.It should go somewhere:i should code in a css transformation where i update the css transform, to move positions for a specific amount of space based on teh size of teh image elements present.
-  let matrixValue = lemon;  
+  var matrixValue = lemon;  
 
     console.log('this took a long time to get our hands on: ' + matrixValue);
   console.log(xValues[0]);
   console.log(lemon);
+
+  let realMatrix = DOMMatrix.fromMatrix({
+  a: 1,
+  b: 0, 
+  c: 0,
+  d: 1,
+  e: matrixValue,
+  f: 0,
+  is2D: true,
+});
+const yessircss = cssRuleList.item(10);
+const declaration2 = yessircss.style;
+console.log(realMatrix.is2D);
+  declaration2.setProperty('transform', realMatrix.toString());
     }
 
   })
@@ -91,11 +102,25 @@ imageTrack.addEventListener('mousedown', function (e) { //step 1 is right here
 
 
 })
-const css = document.styleSheets[1];
 ///heres the entire stylsheet right now that you can for any part that says CSS stylesheet
 console.log(document.styleSheets[1].type)
 console.log(document.styleSheets[1].href);
 console.log(document.styleSheets[1].ownerNode);
+  matrixValue = lemon;
+//css read only information about the specific situation for our transform property in image-track
 
-console.log(css.cssRules);
+const imageTrackcss = cssRuleList.item(9);
+console.log(imageTrackcss);
+
+console.log(cssRuleList);
+const declaration = imageTrackcss.style;
+const matrix = declaration.getPropertyValue('transform');
+
+
+
+
+//new bug, it says the matrixValue isnt defined even when it is and has global scope using VAR....  why?
+// myStyles.deleteRule(0); delete rule reference
+
+//myStyle.insertRule("#blanc { color: white }", 0); insert rule reference
 //the plan im starting to consider is deleting a spcific rule and then adding it as a different situation based on the event listener but it uses index so i could just place the delete rule situation as a variable or mini-instanace to setup specificially for the event... like i could add the matrix but include the matrixalue in the iteration
