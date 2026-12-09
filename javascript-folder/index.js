@@ -2,7 +2,8 @@ console.log("Yes i'm working");
 
 /* Okay so i need to find a way to enable click-and-drag sliding on this website for the image-track element using javascript WITHOUT cheating*/
 
-//i found a clue for the issue, there is a document object model for css called CSSOM and it works the same, i'm researching it right now.
+//i got the image track moving in the right directions for seemingly the right reasons, now i need to setup element stops based on the x value, so once a user scrolls to specific point, they hang there just like in the actual website
+//New bug: for some reason whenever im scrolling towards the right, the x value starts diminishing by 1 around the 4-6 hundred mark.
 
 // WE GOT IT MOVING
 //step 1: enable the onlcick relationship/event listener
@@ -39,7 +40,7 @@ imageTrack.addEventListener('mousedown', function (e) { //step 1 is right here
       console.log('over');
   })
   imageTrack.addEventListener('mousemove', function (e) {
-    x = e.offsetX;
+    x = e.x;
     y = e.offsetY;
     isMoving = true;
     if (isMoving && mousedown) {
