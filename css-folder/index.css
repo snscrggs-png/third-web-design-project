@@ -1,3 +1,5 @@
+/*Now working on href links and setup for navigation bar.
+
 /* LINE 1: Must be at the absolute top of the file */
 @import 'index.css' screen;
 
@@ -10,12 +12,27 @@
   color: #D2B48C;
 }
 
+
 body, html {
   margin: 0;
   padding: 0;
   font-family: 'Bodoni Moda', 'Times New Roman', Times,  serif;
 }
 
+nav {
+  margin: 0;
+  padding: 3em;
+  position: fixed;
+  background-color: #0B0C10;
+  width: 100%;
+}
+
+.nav-list {
+  display: flex;
+  justify-content: start;
+  gap: 33%;
+
+}
 /*add padding to the sides of the video container*/
 .video-holder {
   padding: 3%;
